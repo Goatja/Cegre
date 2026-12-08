@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22454F"/>
+      <stop offset="1" stop-color="#081419"/>
+    </linearGradient>
+    <filter id="soft3" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <!-- pallet -->
+  <g>
+    <rect x="1220" y="960" width="720" height="26" fill="#0A181D"/>
+    <rect x="1220" y="1002" width="720" height="20" fill="#0A181D"/>
+    <rect x="1220" y="960" width="720" height="4" fill="#EA5219" opacity=".35"/>
+    <g fill="#0E2027">
+      <rect x="1244" y="986" width="60" height="16"/>
+      <rect x="1370" y="986" width="60" height="16"/>
+      <rect x="1496" y="986" width="60" height="16"/>
+      <rect x="1622" y="986" width="60" height="16"/>
+      <rect x="1748" y="986" width="60" height="16"/>
+    </g>
+  </g>
+
+  <!-- material stack -->
+  <g>
+    <rect x="1300" y="874" width="560" height="86" fill="url(#wood)"/>
+    <rect x="1300" y="874" width="560" height="5" fill="#F3EFE7" opacity=".14"/>
+    <g stroke="#0A181D" stroke-width="3">
+      <path d="M1300 900h560M1300 926h560M1300 952h560"/>
+    </g>
+  </g>
+
+  <!-- pipes -->
+  <g fill="none" stroke="#0A181D" stroke-width="26">
+    <path d="M1180 1080V1010h700"/>
+    <path d="M1260 1080V1044h620"/>
+  </g>
+  <g fill="none" stroke="#EA5219" stroke-opacity=".3" stroke-width="3">
+    <path d="M1180 1080V1010h700"/>
+    <path d="M1260 1080V1044h620"/>
+  </g>
+
+  <ellipse cx="1500" cy="1085" rx="520" ry="60" fill="#041014" opacity=".7" filter="url(#soft3)"/>
+</svg>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cegre | Construcción residencial, comercial e industrial</title>
+  <meta name="description" content="Cegre diseña y construye obra residencial, comercial e industrial en El Salvador. Del primer plano a la entrega final, con un solo responsable.">
+  <meta name="theme-color" content="#1F363E">
+  <meta property="og:title" content="Cegre | Construimos lo que perdura">
+  <meta property="og:description" content="Obra residencial, comercial e industrial en El Salvador. Del primer plano a la entrega final.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var params = new URLSearchParams(location.search);
+      var reduce = params.has('reducedMotion') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) d.classList.add('reduce-motion');
+      else if (!params.has('screenshot')) d.classList.add('is-loading');
+    })();
+  </script>
+  <noscript>
+    <style>
+      .stage, .frame, .scenes { position: static !important; height: auto !important; }
+      .scene { position: relative !important; display: flex !important; flex-direction: column !important; min-height: 100svh; opacity: 1 !important; visibility: visible !important; overflow: clip; }
+      .layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .scene-copy { position: relative !important; inset: auto !important; width: auto !important; max-width: 46rem; margin: 0 var(--gutter) !important; padding: 6rem 0 2rem !important; transform: none !important; opacity: 1 !important; }
+      .copy--right { margin-left: auto !important; }
+      .scene-footer { position: relative !important; }
+      .track, .wipe, .wa { display: none !important; }
+      .site-header { position: static !important; opacity: 1 !important; visibility: visible !important; transform: none !important; background: var(--petrol-ink); }
+      .stage-loader { display: none !important; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#contenido" data-goto="0" aria-label="Cegre, volver al inicio">
+      <img src="assets/cegre-logo.png" alt="Cegre" width="1333" height="410" fetchpriority="high">
+    </a>
+    <nav class="header-nav" aria-label="Principal">
+      <button class="btn btn-ghost" type="button" data-goto="3">Ver obras</button>
+      <button class="btn btn-solid" type="button" data-open="contact-dialog">Cotizar</button>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <div class="stage" id="stage">
+      <div class="frame" id="frame">
+        <div class="scenes" id="scenes">
+
+          <section class="scene scene--cover" data-scene="0" aria-labelledby="t-portada">
+            <img class="layer layer--far" src="assets/layers/s1-far.svg" alt="" width="1920" height="1080" fetchpriority="high" decoding="sync">
+            <div class="scene-copy copy--cover">
+              <h1 class="cover-title" id="t-portada">CEGRE</h1>
+              <p class="cover-headline">Construimos lo que perdura.</p>
+              <p class="lede">Obra residencial, comercial e industrial en El Salvador. Del primer plano a la entrega final, con un solo responsable.</p>
+              <div class="actions">
+                <button class="btn btn-solid" type="button" data-goto="3">Ver obras</button>
+                <button class="btn btn-ghost" type="button" data-open="contact-dialog">Cotizar mi obra</button>
+              </div>
+            </div>
+            <img class="layer layer--mid" src="assets/layers/s1-mid.svg" alt="" width="1920" height="1080" decoding="async">
+            <img class="layer layer--near" src="assets/layers/s1-near.svg" alt="" width="1920" height="1080" decoding="async">
+          </section>
+
+          <section class="scene" data-scene="1" aria-labelledby="t-nosotros">
+            <img class="layer layer--far" src="assets/layers/s2-far.svg" alt="" width="1920" height="1080" decoding="async">
+            <div class="scene-copy copy--left copy--upper scrim scrim--left">
+              <h2 id="t-nosotros">Dos décadas levantando confianza</h2>
+              <p class="lede">Nacimos en 2006 con una cuadrilla y una regla simple: entregar cada obra como si fuera nuestra. Hoy acompañamos proyectos residenciales, comerciales e industriales de principio a fin.</p>
+              <dl class="stats">
+                <div><dt>Años de experiencia</dt><dd><span data-count="20">20</span></dd></div>
+                <div><dt>Obras entregadas</dt><dd><span data-count="140">140</span></dd></div>
+                <div><dt>Metros construidos</dt><dd><span data-count="310000">310 000</span></dd></div>
+                <div><dt>Personas en equipo</dt><dd><span data-count="60">60</span></dd></div>
+              </dl>
+            </div>
+            <img class="layer layer--mid" src="assets/layers/s2-mid.svg" alt="" width="1920" height="1080" decoding="async">
+            <img class="layer layer--near" src="assets/layers/s2-near.svg" alt="" width="1920" height="1080" decoding="async">
+          </section>
+
+          <section class="scene" data-scene="2" aria-labelledby="t-servicios">
+            <img class="layer layer--far" src="assets/layers/s3-far.svg" alt="" width="1920" height="1080" decoding="async">
+            <div class="scene-copy copy--right copy--center scrim scrim--right">
+              <h2 id="t-servicios">Cada obra tiene su oficio</h2>
+              <ul class="services">
+                <li>
+                  <h3>Obra residencial</h3>
+                  <p>Casas y edificios de apartamentos, de la cimentación a la entrega.</p>
+                </li>
+                <li>
+                  <h3>Obra comercial</h3>
+                  <p>Locales, oficinas y plazas pensadas para operar desde el primer día.</p>
+                </li>
+                <li>
+                  <h3>Obra industrial</h3>
+                  <p>Naves, bodegas y plantas con plazos y tolerancias de precisión.</p>
+                </li>
+                <li>
+                  <h3>Remodelación</h3>
+                  <p>Rehabilitamos espacios existentes sin detener tu operación.</p>
+                </li>
+                <li>
+                  <h3>Obra gris y acabados</h3>
+                  <p>Estructura, mampostería, instalaciones y acabados finos.</p>
+                </li>
+                <li>
+                  <h3>Gerencia de proyectos</h3>
+                  <p>Coordinamos diseño, presupuesto y ejecución con un solo responsable.</p>
+                </li>
+              </ul>
+            </div>
+            <img class="layer layer--mid" src="assets/layers/s3-mid.svg" alt="" width="1920" height="1080" decoding="async">
+            <img class="layer layer--near" src="assets/layers/s3-near.svg" alt="" width="1920" height="1080" decoding="async">
+          </section>
+
+          <section class="scene" data-scene="3" aria-labelledby="t-proyectos">
+            <img class="layer layer--far" src="assets/layers/s4-far.svg" alt="" width="1920" height="1080" decoding="async">
+            <div class="scene-copy copy--left copy--upper scrim scrim--left">
+              <h2 id="t-proyectos">Obras que hablan por sí solas</h2>
+              <p class="lede">Cuatro entregas recientes, cada una con su propio reto de terreno, plazo y presupuesto.</p>
+              <ul class="projects">
+                <li>
+                  <span class="project-name">Torre Alameda</span>
+                  <span class="project-meta">Residencial, Santa Tecla</span>
+                  <span class="project-year">2024</span>
+                </li>
+                <li>
+                  <span class="project-name">Plaza Cuscatlán</span>
+                  <span class="project-meta">Comercial, San Salvador</span>
+                  <span class="project-year">2023</span>
+                </li>
+                <li>
+                  <span class="project-name">Planta Norte</span>
+                  <span class="project-meta">Industrial, Opico</span>
+                  <span class="project-year">2022</span>
+                </li>
+                <li>
+                  <span class="project-name">Casa Mirador</span>
+                  <span class="project-meta">Residencial, Ilopango</span>
+                  <span class="project-year">2024</span>
+                </li>
+              </ul>
+              <button class="btn btn-ghost" type="button" data-open="portfolio-dialog">Ver portafolio</button>
+            </div>
+            <img class="layer layer--mid" src="assets/layers/s4-mid.svg" alt="" width="1920" height="1080" decoding="async">
+            <img class="layer layer--near" src="assets/layers/s4-near.svg" alt="" width="1920" height="1080" decoding="async">
+          </section>
+
+          <section class="scene" data-scene="4" aria-labelledby="t-proceso">
+            <img class="layer layer--far" src="assets/layers/s5-far.svg" alt="" width="1920" height="1080" decoding="async">
+            <div class="scene-copy copy--left copy--lower scrim scrim--left">
+              <h2 id="t-proceso">Del plano a la entrega</h2>
+              <ol class="steps">
+                <li>
+                  <h3>Diagnóstico</h3>
+                  <p>Revisamos terreno, alcance y presupuesto antes de comprometer una fecha.</p>
+                </li>
+                <li>
+                  <h3>Diseño y planificación</h3>
+                  <p>Coordinamos planos, ingenierías y cronograma con un solo responsable.</p>
+                </li>
+                <li>
+                  <h3>Ejecución</h3>
+                  <p>Un residente en obra y un reporte semanal para que sepas qué está pasando.</p>
+                </li>
+                <li>
+                  <h3>Entrega</h3>
+                  <p>Recibimos la obra contigo, con garantía y manual de mantenimiento por escrito.</p>
+                </li>
+              </ol>
+              <figure class="quote">
+                <blockquote>Cumplieron el plazo y el presupuesto. La obra quedó mejor de lo que la habíamos dibujado.</blockquote>
+                <figcaption>Elena Rivas, propietaria de Torre Alameda</figcaption>
+              </figure>
+            </div>
+            <img class="layer layer--mid" src="assets/layers/s5-mid.svg" alt="" width="1920" height="1080" decoding="async">
+            <img class="layer layer--near" src="assets/layers/s5-near.svg" alt="" width="1920" height="1080" decoding="async">
+          </section>
+
+          <section class="scene" data-scene="5" aria-labelledby="t-contacto">
+            <img class="layer layer--far" src="assets/layers/s6-far.svg" alt="" width="1920" height="1080" decoding="async">
+            <div class="scene-copy copy--left copy--upper scrim scrim--left">
+              <h2 id="t-contacto">Hablemos de tu obra</h2>
+              <p class="lede">Cuéntanos qué tienes en mente. Respondemos en menos de un día hábil.</p>
+              <div class="actions">
+                <button class="btn btn-solid" type="button" data-open="contact-dialog">Cotizar mi obra</button>
+                <a class="btn btn-ghost" href="https://wa.me/50370000000?text=Hola%20Cegre%2C%20quiero%20cotizar%20una%20obra." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+              </div>
+              <ul class="contact-list">
+                <li><span>Teléfono</span><a href="tel:+50370000000">+503 7000 0000</a></li>
+                <li><span>Correo</span><a href="mailto:proyectos@cegre.com.sv">proyectos@cegre.com.sv</a></li>
+                <li><span>Dirección</span><address>Calle La Reforma 245, San Salvador</address></li>
+                <li><span>Horario</span><p>Lunes a viernes, 8:00 a 17:00</p></li>
+              </ul>
+            </div>
+            <img class="layer layer--mid" src="assets/layers/s6-mid.svg" alt="" width="1920" height="1080" decoding="async">
+            <img class="layer layer--near" src="assets/layers/s6-near.svg" alt="" width="1920" height="1080" decoding="async">
+            <footer class="scene-footer">
+              <div class="footer-brand">
+                <img src="assets/cegre-logo.png" alt="Cegre" width="1333" height="410" loading="lazy">
+              </div>
+              <nav class="footer-nav" aria-label="Pie de página">
+                <button type="button" data-goto="0">Inicio</button>
+                <button type="button" data-goto="2">Servicios</button>
+                <button type="button" data-goto="3">Proyectos</button>
+                <button type="button" data-open="contact-dialog">Contacto</button>
+              </nav>
+              <p class="footer-legal">© <span id="year">2026</span> Cegre. Todos los derechos reservados.</p>
+              <p class="placeholder-note">Datos de contacto de ejemplo. Reemplazar antes de publicar.</p>
+            </footer>
+          </section>
+
+        </div>
+
+        <div class="wipe" id="wipe" aria-hidden="true">
+          <img src="assets/layers/wipe.svg" alt="" width="1920" height="1080">
+        </div>
+        <div class="grain" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="track" id="track" aria-hidden="true"></div>
+  </main>
+
+  <div class="stage-loader" id="loader" role="status" aria-live="polite">
+    <img src="assets/cegre-logo.png" alt="" width="1333" height="410">
+    <span class="loader-line" aria-hidden="true"></span>
+    <span class="visually-hidden">Cargando el sitio</span>
+  </div>
+  <script>
+    window.setTimeout(function () {
+      document.documentElement.classList.remove('is-loading');
+    }, 4000);
+  </script>
+
+  <a class="wa" href="https://wa.me/50370000000?text=Hola%20Cegre%2C%20quiero%20cotizar%20una%20obra." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.34-1.4a9.9 9.9 0 0 0 4.7 1.2h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm0 18.02h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.1.81.83-3.02-.2-.31a8.17 8.17 0 0 1-1.25-4.34c0-4.52 3.68-8.2 8.21-8.2 2.19 0 4.25.86 5.8 2.4a8.15 8.15 0 0 1 2.4 5.8c0 4.53-3.68 8.2-8.2 8.2Zm4.5-6.14c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.12.16 1.75 2.67 4.24 3.74.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28Z"/>
+    </svg>
+  </a>
+
+  <dialog class="modal" id="contact-dialog" aria-labelledby="contact-title" aria-describedby="contact-lede" closedby="any">
+    <div class="modal-inner">
+      <button class="modal-close" type="button" data-close aria-label="Cerrar formulario">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <h2 class="modal-title" id="contact-title">Cotiza tu obra</h2>
+      <p class="modal-lede" id="contact-lede">Cuéntanos lo esencial. Te respondemos con una primera visita y un presupuesto estimado.</p>
+      <form id="contact-form">
+        <div class="field">
+          <label for="f-nombre">Nombre</label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" autofocus required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-tel">Teléfono</label>
+            <input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required>
+          </div>
+          <div class="field">
+            <label for="f-correo">Correo</label>
+            <input id="f-correo" name="correo" type="email" autocomplete="email" inputmode="email" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-tipo">Tipo de proyecto</label>
+          <select id="f-tipo" name="tipo" required>
+            <option value="" selected disabled>Selecciona una opción</option>
+            <option>Obra residencial</option>
+            <option>Obra comercial</option>
+            <option>Obra industrial</option>
+            <option>Remodelación</option>
+            <option>Obra gris y acabados</option>
+            <option>Gerencia de proyectos</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-mensaje">Mensaje</label>
+          <textarea id="f-mensaje" name="mensaje" rows="4" placeholder="Ubicación, tamaño aproximado y fecha en que te gustaría empezar."></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-solid" type="submit" data-channel="email">Enviar por correo</button>
+          <button class="btn btn-ghost" type="submit" data-channel="wa">Enviar por WhatsApp</button>
+        </div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal--wide" id="portfolio-dialog" aria-labelledby="portfolio-title" aria-describedby="portfolio-lede" closedby="any">
+    <div class="modal-inner">
+      <button class="modal-close" type="button" data-close aria-label="Cerrar portafolio">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <h2 class="modal-title" id="portfolio-title">Obras entregadas</h2>
+      <p class="modal-lede" id="portfolio-lede">Una muestra de proyectos recientes. El portafolio completo se comparte durante la primera reunión.</p>
+      <ul class="gallery">
+        <li>
+          <figure>
+            <img src="assets/projects/p1.svg" alt="Torre residencial de apartamentos con ventanas iluminadas al atardecer" width="800" height="600" loading="lazy">
+            <figcaption><strong>Torre Alameda</strong><span>Residencial, Santa Tecla, 2024</span></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="assets/projects/p2.svg" alt="Plaza comercial con locales iluminados y cubierta naranja" width="800" height="600" loading="lazy">
+            <figcaption><strong>Plaza Cuscatlán</strong><span>Comercial, San Salvador, 2023</span></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="assets/projects/p3.svg" alt="Nave industrial con cubierta en diente de sierra" width="800" height="600" loading="lazy">
+            <figcaption><strong>Planta Norte</strong><span>Industrial, Opico, 2022</span></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="assets/projects/p4.svg" alt="Casa residencial de una planta con terraza y árboles" width="800" height="600" loading="lazy">
+            <figcaption><strong>Casa Mirador</strong><span>Residencial, Ilopango, 2024</span></figcaption>
+          </figure>
+        </li>
+      </ul>
+      <button class="btn btn-solid" type="button" data-open="contact-dialog">Quiero una cotización</button>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
+

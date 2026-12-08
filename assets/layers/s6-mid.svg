@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="fence" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B3946"/>
+      <stop offset="1" stop-color="#050D10"/>
+    </linearGradient>
+    <filter id="soft6" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <!-- barrier -->
+  <rect x="-20" y="1004" width="1960" height="90" fill="url(#fence)"/>
+  <rect x="-20" y="1004" width="1960" height="6" fill="#EA5219" opacity=".55"/>
+  <g fill="#EA5219" opacity=".55">
+    <path d="M60 1004l40 90h60l-40-90z"/>
+    <path d="M300 1004l40 90h60l-40-90z"/>
+    <path d="M540 1004l40 90h60l-40-90z"/>
+    <path d="M780 1004l40 90h60l-40-90z"/>
+    <path d="M1020 1004l40 90h60l-40-90z"/>
+    <path d="M1260 1004l40 90h60l-40-90z"/>
+    <path d="M1500 1004l40 90h60l-40-90z"/>
+    <path d="M1740 1004l40 90h60l-40-90z"/>
+  </g>
+  <g fill="#0A181D">
+    <rect x="120" y="960" width="16" height="60"/>
+    <rect x="480" y="960" width="16" height="60"/>
+    <rect x="840" y="960" width="16" height="60"/>
+    <rect x="1200" y="960" width="16" height="60"/>
+    <rect x="1560" y="960" width="16" height="60"/>
+    <rect x="1880" y="960" width="16" height="60"/>
+  </g>
+
+  <ellipse cx="900" cy="1090" rx="900" ry="40" fill="#020809" opacity=".75" filter="url(#soft6)"/>
+</svg>

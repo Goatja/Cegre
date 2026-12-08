@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#17343D"/>
+      <stop offset=".55" stop-color="#0C1D23"/>
+      <stop offset="1" stop-color="#050D10"/>
+    </linearGradient>
+  </defs>
+  <rect x="1826" y="-60" width="60" height="1200" fill="url(#steel)"/>
+  <rect x="1886" y="-60" width="40" height="1200" fill="#050D10"/>
+  <rect x="1826" y="-60" width="3" height="1200" fill="#EA5219" opacity=".5"/>
+  <g fill="#0A181D">
+    <rect x="1800" y="200" width="70" height="18"/>
+    <rect x="1800" y="520" width="70" height="18"/>
+    <rect x="1800" y="840" width="70" height="18"/>
+  </g>
+  <path d="M1600 -40C1680 90 1760 120 1860 100" fill="none" stroke="#081419" stroke-width="7"/>
+  <path d="M1700 -40v220" fill="none" stroke="#081419" stroke-width="4"/>
+</svg>

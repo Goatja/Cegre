@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B3946"/>
+      <stop offset="1" stop-color="#081419"/>
+    </linearGradient>
+    <linearGradient id="model" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22454F"/>
+      <stop offset="1" stop-color="#0D2027"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFB27A" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#FFB27A" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <!-- table -->
+  <path d="M-60 1080V958l300-28 320 18 210 40v92z" fill="url(#table)"/>
+  <path d="M-60 958l300-28 320 18 210 40" fill="none" stroke="#F3EFE7" stroke-opacity=".14" stroke-width="3"/>
+  <path d="M-60 958l300-28 320 18 210 40" fill="none" stroke="#EA5219" stroke-opacity=".28" stroke-width="1.4"/>
+
+  <!-- scale model blocks -->
+  <g>
+    <rect x="80" y="862" width="130" height="96" fill="url(#model)"/>
+    <rect x="80" y="862" width="130" height="4" fill="#EA5219" opacity=".4"/>
+    <rect x="230" y="818" width="92" height="140" fill="url(#model)"/>
+    <rect x="230" y="818" width="92" height="4" fill="#EA5219" opacity=".4"/>
+    <rect x="342" y="884" width="150" height="74" fill="url(#model)"/>
+    <rect x="342" y="884" width="150" height="4" fill="#EA5219" opacity=".4"/>
+    <g stroke="#F3EFE7" stroke-opacity=".16" stroke-width="1.2">
+      <path d="M80 892h130M80 922h130M230 854h92M230 890h92M230 926h92M342 906h150M342 934h150"/>
+    </g>
+  </g>
+
+  <!-- small lamp -->
+  <circle cx="520" cy="842" r="70" fill="url(#lamp)"/>
+  <rect x="504" y="806" width="32" height="52" rx="6" fill="#0A181D"/>
+  <rect x="504" y="806" width="32" height="5" fill="#FFB27A" opacity=".8"/>
+  <rect x="512" y="858" width="16" height="46" fill="#0A181D"/>
+
+  <ellipse cx="300" cy="1090" rx="560" ry="60" fill="#041014" opacity=".65" filter="url(#soft2)"/>
+</svg>

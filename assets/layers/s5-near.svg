@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+  <defs>
+    <radialGradient id="bulb" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFD2A8" stop-opacity=".9"/>
+      <stop offset=".45" stop-color="#FFB27A" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#FFB27A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22454F"/>
+      <stop offset="1" stop-color="#071216"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M1490 -40v150" stroke="#081419" stroke-width="8"/>
+  <path d="M1400 110h220l-52 86h-116z" fill="url(#shade)"/>
+  <path d="M1400 110h220" stroke="#F3EFE7" stroke-opacity=".2" stroke-width="3"/>
+  <ellipse cx="1510" cy="196" rx="58" ry="10" fill="#FFB27A" opacity=".7"/>
+  <circle cx="1510" cy="230" r="170" fill="url(#bulb)"/>
+  <circle cx="1510" cy="212" r="10" fill="#FFE0C4"/>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="wall3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A181D"/>
+      <stop offset=".55" stop-color="#153039"/>
+      <stop offset="1" stop-color="#081419"/>
+    </linearGradient>
+    <linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F3EFE7" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#F3EFE7" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="warm3" cx=".85" cy=".55" r=".5">
+      <stop offset="0" stop-color="#EA5219" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#EA5219" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig3" cx=".5" cy=".44" r=".8">
+      <stop offset=".5" stop-color="#041014" stop-opacity="0"/>
+      <stop offset="1" stop-color="#041014" stop-opacity=".58"/>
+    </radialGradient>
+    <filter id="grain3" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="12" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".05"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#wall3)"/>
+  <rect width="1920" height="1080" fill="url(#warm3)"/>
+
+  <!-- left formwork wall -->
+  <g stroke="#0A181D" stroke-width="2" opacity=".55">
+    <path d="M0 120h1060M0 240h1060M0 360h1060M0 480h1060M0 600h1060M0 720h1060"/>
+    <path d="M90 80v700M210 80v700M330 80v700M450 80v700M570 80v700M690 80v700M810 80v700M930 80v700"/>
+  </g>
+  <g fill="#0A181D" opacity=".5">
+    <circle cx="150" cy="180" r="5"/><circle cx="390" cy="180" r="5"/><circle cx="630" cy="180" r="5"/><circle cx="870" cy="180" r="5"/>
+    <circle cx="150" cy="420" r="5"/><circle cx="390" cy="420" r="5"/><circle cx="630" cy="420" r="5"/><circle cx="870" cy="420" r="5"/>
+    <circle cx="150" cy="660" r="5"/><circle cx="390" cy="660" r="5"/><circle cx="630" cy="660" r="5"/><circle cx="870" cy="660" r="5"/>
+  </g>
+
+  <!-- light shafts -->
+  <path d="M1780 0h180L1180 1080H820z" fill="url(#shaft)"/>
+  <path d="M1560 0h120L900 1080H640z" fill="url(#shaft)" opacity=".6"/>
+
+  <!-- structural columns -->
+  <g>
+    <rect x="1110" y="150" width="66" height="700" fill="#10242B"/>
+    <rect x="1110" y="150" width="7" height="700" fill="#EA5219" opacity=".35"/>
+    <rect x="1410" y="130" width="74" height="720" fill="#0E2027"/>
+    <rect x="1410" y="130" width="7" height="720" fill="#EA5219" opacity=".35"/>
+    <rect x="1720" y="110" width="82" height="740" fill="#0C1C22"/>
+    <rect x="1720" y="110" width="7" height="740" fill="#EA5219" opacity=".4"/>
+  </g>
+  <!-- capitals -->
+  <g fill="#0A181D">
+    <rect x="1090" y="150" width="106" height="22"/>
+    <rect x="1386" y="130" width="122" height="24"/>
+    <rect x="1692" y="110" width="138" height="26"/>
+  </g>
+
+  <!-- ceiling beams -->
+  <g fill="#0A181D">
+    <rect x="1000" y="80" width="920" height="30"/>
+    <rect x="1080" y="140" width="840" height="16"/>
+  </g>
+
+  <!-- floor -->
+  <rect x="0" y="850" width="1920" height="230" fill="#0A181D"/>
+  <g stroke="#F3EFE7" stroke-opacity=".09" stroke-width="2">
+    <path d="M0 920h1920M0 1000h1920"/>
+    <path d="M400 850v230M800 850v230M1200 850v230M1600 850v230"/>
+  </g>
+
+  <!-- equipment light -->
+  <circle cx="1650" cy="760" r="70" fill="#FFB27A" opacity=".09"/>
+  <circle cx="1650" cy="760" r="6" fill="#FFB27A"/>
+
+  <rect width="1920" height="1080" fill="url(#vig3)"/>
+  <rect width="1920" height="1080" filter="url(#grain3)" opacity=".5"/>
+</svg>

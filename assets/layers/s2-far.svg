@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#081216"/>
+      <stop offset=".5" stop-color="#16313A"/>
+      <stop offset=".8" stop-color="#2A4B52"/>
+      <stop offset="1" stop-color="#0C1C22"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx=".8" cy=".78" r=".55">
+      <stop offset="0" stop-color="#EA5219" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#EA5219" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig2" cx=".5" cy=".44" r=".8">
+      <stop offset=".55" stop-color="#041014" stop-opacity="0"/>
+      <stop offset="1" stop-color="#041014" stop-opacity=".55"/>
+    </radialGradient>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFC79A" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#EA5219" stop-opacity=".2"/>
+    </linearGradient>
+    <filter id="grain2" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".05"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky2)"/>
+  <rect width="1920" height="1080" fill="url(#glow2)"/>
+  <ellipse cx="520" cy="330" rx="620" ry="300" fill="#9FC4CC" opacity=".05"/>
+
+  <!-- distant trees -->
+  <g fill="#081419">
+    <path d="M1560 900c-20-90 20-170 70-190 40 50 50 130 30 190z"/>
+    <path d="M1660 900c-10-120 40-210 100-230 50 70 40 170 20 230z"/>
+    <path d="M1780 900c-10-100 30-190 90-210 50 60 40 160 20 210z"/>
+    <path d="M1880 900c-10-140 50-240 110-260 50 80 30 190 10 260z"/>
+  </g>
+
+  <!-- finished building -->
+  <g>
+    <rect x="842" y="196" width="1080" height="748" fill="#10242B"/>
+    <rect x="842" y="196" width="1080" height="10" fill="#F3EFE7" opacity=".14"/>
+    <rect x="836" y="196" width="8" height="748" fill="#EA5219" opacity=".5"/>
+
+    <!-- glass grid -->
+    <g fill="#0B1B21">
+      <rect x="866" y="228" width="1032" height="690"/>
+    </g>
+    <g fill="#16333C">
+      <rect x="874" y="236" width="1016" height="674"/>
+    </g>
+    <!-- mullions -->
+    <g fill="#0A181D">
+      <rect x="954" y="236" width="10" height="674"/>
+      <rect x="1044" y="236" width="10" height="674"/>
+      <rect x="1134" y="236" width="10" height="674"/>
+      <rect x="1224" y="236" width="10" height="674"/>
+      <rect x="1314" y="236" width="10" height="674"/>
+      <rect x="1404" y="236" width="10" height="674"/>
+      <rect x="1494" y="236" width="10" height="674"/>
+      <rect x="1584" y="236" width="10" height="674"/>
+      <rect x="1674" y="236" width="10" height="674"/>
+      <rect x="1764" y="236" width="10" height="674"/>
+      <rect x="1854" y="236" width="12" height="674"/>
+    </g>
+    <g fill="#0A181D">
+      <rect x="874" y="306" width="1016" height="9"/>
+      <rect x="874" y="386" width="1016" height="9"/>
+      <rect x="874" y="466" width="1016" height="9"/>
+      <rect x="874" y="546" width="1016" height="9"/>
+      <rect x="874" y="626" width="1016" height="9"/>
+      <rect x="874" y="706" width="1016" height="9"/>
+      <rect x="874" y="786" width="1016" height="9"/>
+      <rect x="874" y="866" width="1016" height="9"/>
+    </g>
+
+    <!-- lit windows -->
+    <g fill="url(#win)">
+      <rect x="968" y="320" width="76" height="56"/>
+      <rect x="1058" y="400" width="76" height="56"/>
+      <rect x="1328" y="320" width="76" height="56"/>
+      <rect x="1418" y="480" width="76" height="56"/>
+      <rect x="1598" y="400" width="76" height="56"/>
+      <rect x="1688" y="560" width="76" height="56"/>
+      <rect x="968" y="560" width="76" height="56"/>
+      <rect x="1238" y="640" width="76" height="56"/>
+      <rect x="1778" y="720" width="76" height="56"/>
+      <rect x="1508" y="720" width="76" height="56"/>
+    </g>
+
+    <!-- entrance -->
+    <rect x="1200" y="884" width="220" height="60" fill="#0A181D"/>
+    <rect x="1212" y="892" width="196" height="52" fill="#EA5219" opacity=".26"/>
+    <rect x="1212" y="892" width="196" height="3" fill="#FFB27A" opacity=".7"/>
+  </g>
+
+  <!-- ground -->
+  <rect x="0" y="936" width="1920" height="144" fill="#091419"/>
+  <rect x="0" y="936" width="1920" height="3" fill="#EA5219" opacity=".2"/>
+
+  <rect width="1920" height="1080" fill="url(#vig2)"/>
+  <rect width="1920" height="1080" filter="url(#grain2)" opacity=".45"/>
+</svg>

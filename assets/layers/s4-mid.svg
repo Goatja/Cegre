@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="wall4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22454F"/>
+      <stop offset="1" stop-color="#081419"/>
+    </linearGradient>
+    <radialGradient id="lamp4" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFB27A" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#FFB27A" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft4" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <!-- planter wall -->
+  <path d="M880 1080V984l140-20 180 10 160-22 200 16 220-12 160 18v106z" fill="url(#wall4)"/>
+  <path d="M880 984l140-20 180 10 160-22 200 16 220-12 160 18" fill="none" stroke="#F3EFE7" stroke-opacity=".16" stroke-width="3"/>
+  <path d="M880 988l140-20 180 10 160-22 200 16 220-12 160 18" fill="none" stroke="#EA5219" stroke-opacity=".3" stroke-width="1.4"/>
+
+  <!-- shrubs -->
+  <g fill="#081419">
+    <ellipse cx="1060" cy="972" rx="90" ry="34"/>
+    <ellipse cx="1320" cy="964" rx="70" ry="28"/>
+    <ellipse cx="1660" cy="968" rx="110" ry="36"/>
+  </g>
+
+  <!-- lamp post -->
+  <circle cx="1540" cy="850" r="64" fill="url(#lamp4)"/>
+  <rect x="1528" y="862" width="10" height="140" fill="#0A181D"/>
+  <rect x="1516" y="840" width="34" height="26" rx="4" fill="#0A181D"/>
+  <rect x="1516" y="840" width="34" height="4" fill="#FFB27A" opacity=".8"/>
+
+  <ellipse cx="1380" cy="1085" rx="560" ry="56" fill="#041014" opacity=".65" filter="url(#soft4)"/>
+</svg>

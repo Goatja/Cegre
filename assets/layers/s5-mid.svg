@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="hat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#284F5A"/>
+      <stop offset="1" stop-color="#0A181D"/>
+    </linearGradient>
+    <filter id="soft5" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <!-- hard hat -->
+  <g>
+    <path d="M1260 1010c0-70 50-116 118-116s118 46 118 116z" fill="url(#hat)"/>
+    <rect x="1240" y="1002" width="276" height="26" rx="13" fill="#0A181D"/>
+    <rect x="1244" y="1002" width="268" height="4" rx="2" fill="#EA5219" opacity=".45"/>
+    <path d="M1352 900v96" stroke="#0A181D" stroke-width="14"/>
+  </g>
+
+  <!-- wrench -->
+  <g fill="#0A181D">
+    <rect x="1580" y="1030" width="260" height="20" rx="10" transform="rotate(-8 1710 1040)"/>
+    <circle cx="1836" cy="1000" r="28"/>
+    <circle cx="1836" cy="1000" r="13" fill="#0E2027"/>
+  </g>
+
+  <!-- bolts -->
+  <g fill="#0A181D">
+    <circle cx="1540" cy="1052" r="10"/>
+    <circle cx="1570" cy="1064" r="7"/>
+    <circle cx="1510" cy="1068" r="6"/>
+  </g>
+
+  <ellipse cx="1420" cy="1090" rx="520" ry="50" fill="#041014" opacity=".7" filter="url(#soft5)"/>
+</svg>

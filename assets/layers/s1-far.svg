@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#071115"/>
+      <stop offset=".45" stop-color="#122A33"/>
+      <stop offset=".72" stop-color="#1F3A44"/>
+      <stop offset="1" stop-color="#0B1A20"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".75" cy=".7" r=".62">
+      <stop offset="0" stop-color="#EA5219" stop-opacity=".34"/>
+      <stop offset=".5" stop-color="#C4481A" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#EA5219" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx=".5" cy=".44" r=".78">
+      <stop offset=".5" stop-color="#041014" stop-opacity="0"/>
+      <stop offset="1" stop-color="#041014" stop-opacity=".6"/>
+    </radialGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9FC4CC" stop-opacity=".09"/>
+      <stop offset=".55" stop-color="#9FC4CC" stop-opacity=".02"/>
+      <stop offset="1" stop-color="#9FC4CC" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".055"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+
+  <!-- distant skyline -->
+  <g fill="#081419">
+    <rect x="0" y="812" width="120" height="268"/>
+    <rect x="130" y="846" width="96" height="234"/>
+    <rect x="238" y="782" width="150" height="298"/>
+    <rect x="400" y="830" width="110" height="250"/>
+    <rect x="522" y="866" width="140" height="214"/>
+    <rect x="676" y="806" width="92" height="274"/>
+    <rect x="782" y="852" width="150" height="228"/>
+    <rect x="944" y="826" width="80" height="254"/>
+  </g>
+  <g fill="#EA5219" opacity=".5">
+    <rect x="278" y="812" width="4" height="4"/>
+    <rect x="296" y="836" width="4" height="4"/>
+    <rect x="460" y="856" width="4" height="4"/>
+    <rect x="700" y="836" width="4" height="4"/>
+    <rect x="820" y="878" width="4" height="4"/>
+  </g>
+
+  <!-- concrete structure -->
+  <g>
+    <rect x="1042" y="300" width="878" height="780" fill="#0F2229"/>
+    <g fill="#0A181D">
+      <rect x="1042" y="300" width="878" height="22"/>
+      <rect x="1042" y="392" width="878" height="18"/>
+      <rect x="1042" y="484" width="878" height="18"/>
+      <rect x="1042" y="576" width="878" height="18"/>
+      <rect x="1042" y="668" width="878" height="18"/>
+      <rect x="1042" y="760" width="878" height="18"/>
+      <rect x="1042" y="852" width="878" height="18"/>
+      <rect x="1042" y="944" width="878" height="18"/>
+      <rect x="1042" y="1036" width="878" height="18"/>
+    </g>
+    <g fill="#122A32">
+      <rect x="1052" y="300" width="26" height="780"/>
+      <rect x="1192" y="300" width="26" height="780"/>
+      <rect x="1332" y="300" width="26" height="780"/>
+      <rect x="1472" y="300" width="26" height="780"/>
+      <rect x="1612" y="300" width="26" height="780"/>
+      <rect x="1752" y="300" width="26" height="780"/>
+      <rect x="1892" y="300" width="28" height="780"/>
+    </g>
+    <rect x="1038" y="300" width="5" height="780" fill="#EA5219" opacity=".62"/>
+    <rect x="1042" y="300" width="878" height="3" fill="#F0B08C" opacity=".22"/>
+
+    <!-- scaffold grid -->
+    <g stroke="#F3EFE7" stroke-opacity=".1" stroke-width="1.5">
+      <path d="M1080 330V1070 M1160 330V1070 M1240 330V1070 M1320 330V1070 M1400 330V1070 M1480 330V1070 M1560 330V1070 M1640 330V1070 M1720 330V1070 M1800 330V1070 M1880 330V1070"/>
+      <path d="M1042 350H1920 M1042 430H1920 M1042 510H1920 M1042 590H1920 M1042 670H1920 M1042 750H1920 M1042 830H1920 M1042 910H1920 M1042 990H1920"/>
+    </g>
+    <!-- safety netting -->
+    <rect x="1332" y="484" width="140" height="92" fill="#EA5219" opacity=".16"/>
+    <rect x="1612" y="668" width="280" height="92" fill="#EA5219" opacity=".1"/>
+
+    <!-- work lights -->
+    <g fill="#FFB27A">
+      <circle cx="1180" cy="560" r="4"/>
+      <circle cx="1460" cy="648" r="3.4"/>
+      <circle cx="1700" cy="470" r="4.2"/>
+      <circle cx="1850" cy="740" r="3.6"/>
+    </g>
+    <g fill="#FFB27A" opacity=".18">
+      <circle cx="1180" cy="560" r="26"/>
+      <circle cx="1460" cy="648" r="22"/>
+      <circle cx="1700" cy="470" r="28"/>
+      <circle cx="1850" cy="740" r="24"/>
+    </g>
+  </g>
+
+  <!-- tower crane -->
+  <g fill="none" stroke="#0A181D" stroke-width="10">
+    <path d="M1218 118V930"/>
+  </g>
+  <g stroke="#0A181D" stroke-width="3" opacity=".9">
+    <path d="M1198 150H1900"/>
+    <path d="M1198 168H1900"/>
+    <path d="M1198 150V168 M1240 150L1218 168 M1282 150L1260 168 M1324 150L1302 168 M1366 150L1344 168 M1408 150L1386 168 M1450 150L1428 168 M1492 150L1470 168 M1534 150L1512 168 M1576 150L1554 168 M1618 150L1596 168 M1660 150L1638 168 M1702 150L1680 168 M1744 150L1722 168 M1786 150L1764 168 M1828 150L1806 168 M1870 150L1848 168"/>
+  </g>
+  <rect x="1210" y="112" width="16" height="820" fill="#0C1C22"/>
+  <rect x="1168" y="130" width="62" height="30" fill="#0A181D"/>
+  <path d="M1900 152V420" stroke="#F3EFE7" stroke-opacity=".22" stroke-width="2"/>
+  <path d="M1840 420h24l-12 16z" fill="#EA5219" opacity=".8"/>
+  <g fill="#0A181D">
+    <rect x="1806" y="160" width="52" height="34"/>
+  </g>
+
+  <!-- atmosphere -->
+  <ellipse cx="620" cy="700" rx="760" ry="260" fill="url(#haze)"/>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+  <rect width="1920" height="1080" filter="url(#grain)" opacity=".5"/>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#040B0E"/>
+      <stop offset=".5" stop-color="#0C1D23"/>
+      <stop offset=".8" stop-color="#1A333B"/>
+      <stop offset="1" stop-color="#071216"/>
+    </linearGradient>
+    <radialGradient id="glow6" cx=".7" cy=".82" r=".55">
+      <stop offset="0" stop-color="#EA5219" stop-opacity=".4"/>
+      <stop offset=".55" stop-color="#C4481A" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#EA5219" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig6" cx=".5" cy=".44" r=".8">
+      <stop offset=".5" stop-color="#020809" stop-opacity="0"/>
+      <stop offset="1" stop-color="#020809" stop-opacity=".66"/>
+    </radialGradient>
+    <linearGradient id="win6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD2A8" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#EA5219" stop-opacity=".3"/>
+    </linearGradient>
+    <filter id="grain6" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="44" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".06"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky6)"/>
+  <rect width="1920" height="1080" fill="url(#glow6)"/>
+
+  <!-- building frame -->
+  <g>
+    <rect x="962" y="340" width="830" height="610" fill="#0A181D"/>
+    <g fill="#102730">
+      <rect x="982" y="360" width="790" height="570"/>
+    </g>
+    <g fill="#081419">
+      <rect x="982" y="420" width="790" height="14"/>
+      <rect x="982" y="500" width="790" height="14"/>
+      <rect x="982" y="580" width="790" height="14"/>
+      <rect x="982" y="660" width="790" height="14"/>
+      <rect x="982" y="740" width="790" height="14"/>
+      <rect x="982" y="820" width="790" height="14"/>
+      <rect x="1060" y="360" width="20" height="570"/>
+      <rect x="1200" y="360" width="20" height="570"/>
+      <rect x="1340" y="360" width="20" height="570"/>
+      <rect x="1480" y="360" width="20" height="570"/>
+      <rect x="1620" y="360" width="20" height="570"/>
+      <rect x="1760" y="360" width="20" height="570"/>
+    </g>
+    <rect x="958" y="340" width="6" height="610" fill="#EA5219" opacity=".55"/>
+    <g fill="url(#win6)">
+      <rect x="1092" y="446" width="84" height="42"/>
+      <rect x="1232" y="526" width="84" height="42"/>
+      <rect x="1514" y="446" width="84" height="42"/>
+      <rect x="1372" y="686" width="84" height="42"/>
+      <rect x="1652" y="606" width="84" height="42"/>
+      <rect x="1092" y="766" width="84" height="42"/>
+      <rect x="1652" y="846" width="84" height="42"/>
+    </g>
+  </g>
+
+  <!-- crane -->
+  <g>
+    <rect x="1470" y="86" width="18" height="700" fill="#081419"/>
+    <g stroke="#081419" stroke-width="3">
+      <path d="M1479 100L1240 120M1479 100l300 20"/>
+      <path d="M1240 120v22M1780 120v22"/>
+      <path d="M1479 100v-16"/>
+    </g>
+    <rect x="1226" y="118" width="44" height="30" fill="#081419"/>
+    <rect x="1758" y="118" width="44" height="30" fill="#081419"/>
+    <path d="M1780 142v180" stroke="#F3EFE7" stroke-opacity=".28" stroke-width="2"/>
+    <path d="M1768 322h24l-12 14z" fill="#EA5219" opacity=".85"/>
+  </g>
+
+  <!-- ground -->
+  <rect x="0" y="950" width="1920" height="130" fill="#050D10"/>
+  <rect x="0" y="950" width="1920" height="3" fill="#EA5219" opacity=".3"/>
+
+  <!-- site lights -->
+  <g fill="#FFB27A">
+    <circle cx="1120" cy="930" r="5"/>
+    <circle cx="1420" cy="940" r="6"/>
+    <circle cx="1720" cy="928" r="5"/>
+  </g>
+  <g fill="#FFB27A" opacity=".16">
+    <circle cx="1120" cy="930" r="40"/>
+    <circle cx="1420" cy="940" r="48"/>
+    <circle cx="1720" cy="928" r="40"/>
+  </g>
+
+  <rect width="1920" height="1080" fill="url(#vig6)"/>
+  <rect width="1920" height="1080" filter="url(#grain6)" opacity=".55"/>
+</svg>
