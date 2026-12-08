@@ -2,6 +2,10 @@
 
 Sitio de una página para Cegre, construido con HTML, CSS y JavaScript sin frameworks ni librerías de runtime.
 
+**Sitio publicado:** https://goatja.github.io/Cegre/
+
+Cada push a `main` despliega automáticamente con GitHub Pages mediante `.github/workflows/deploy.yml`.
+
 ## Ver el sitio
 
 Abre `index.html` en el navegador o sirve la carpeta con cualquier servidor estático:
