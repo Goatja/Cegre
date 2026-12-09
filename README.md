@@ -16,6 +16,22 @@ npx serve .
 
 No hay compilación, dependencias ni paso de build.
 
+## Recorrido visual
+
+Las seis escenas del relato, capturadas del sitio en escritorio:
+
+| | |
+| --- | --- |
+| ![Portada con el logotipo de Cegre y el titular de la empresa](docs/screenshots/01-portada.jpg) | ![Nosotros, con la historia de la empresa y las cifras principales](docs/screenshots/02-nosotros.jpg) |
+| ![Servicios, con las seis especialidades de construcción](docs/screenshots/03-servicios.jpg) | ![Proyectos, con cuatro obras entregadas y acceso al portafolio](docs/screenshots/04-proyectos.jpg) |
+| ![Proceso, del plano a la entrega, con el testimonio de una clienta](docs/screenshots/05-proceso.jpg) | ![Contacto, con el formulario de cotización y los datos de la empresa](docs/screenshots/06-contacto.jpg) |
+
+La misma narrativa en móvil:
+
+| | | |
+| --- | --- | --- |
+| ![Portada en móvil](docs/screenshots/07-movil-portada.jpg) | ![Servicios en móvil](docs/screenshots/08-movil-servicios.jpg) | ![Contacto en móvil](docs/screenshots/09-movil-contacto.jpg) |
+
 ## Estructura
 
 - `index.html`: estructura, seis escenas y diálogos de contacto y portafolio.
