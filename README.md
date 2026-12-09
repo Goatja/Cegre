@@ -6,6 +6,10 @@ Sitio de una página para Cegre, construido con HTML, CSS y JavaScript sin frame
 
 Cada push a `main` despliega automáticamente con GitHub Pages mediante `.github/workflows/deploy.yml`.
 
+## Licencia
+
+El código, el diseño y los recursos de este repositorio son propiedad de Cegre. Consulta `LICENSE`. No se concede permiso de uso o reutilización sin autorización escrita.
+
 ## Ver el sitio
 
 Abre `index.html` en el navegador o sirve la carpeta con cualquier servidor estático:
