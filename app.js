@@ -4,7 +4,11 @@
   const doc = document.documentElement;
   const reduceMotion = doc.classList.contains('reduce-motion');
   const params = new URLSearchParams(location.search);
-  const forcedP = params.has('p') ? Math.min(5, Math.max(0, Number.parseFloat(params.get('p')) || 0)) : null;
+  const isScreenshot = params.has('screenshot');
+  const rawP = params.has('p') ? Number.parseFloat(params.get('p')) : null;
+  const forcedP = Number.isFinite(rawP)
+    ? Math.min(5, Math.max(0, isScreenshot && rawP <= 1 ? rawP * 5 : rawP))
+    : null;
 
   const scenes = Array.from(document.querySelectorAll('.scene'));
   const track = document.getElementById('track');
@@ -31,12 +35,22 @@
     window.setTimeout(() => loader.remove(), 700);
   };
 
-  if (doc.classList.contains('is-loading')) {
+  const warmDecodeLayers = () => {
+    document.querySelectorAll('.scene:not([data-scene="0"]) .layer').forEach((img) => {
+      if (typeof img.decode === 'function') img.decode().catch(() => {});
+    });
+  };
+
+  if (isScreenshot && loader) {
+    loader.style.display = 'none';
+    loader.remove();
+  } else if (doc.classList.contains('is-loading')) {
     let dismissed = false;
     const once = () => {
       if (dismissed) return;
       dismissed = true;
       dismissLoader();
+      warmDecodeLayers();
     };
     window.addEventListener('load', () => {
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(once).catch(once);
@@ -45,8 +59,17 @@
     window.setTimeout(once, 3500);
   } else if (loader) {
     loader.remove();
+    warmDecodeLayers();
   }
 
+  /* ===== Scroll progress fallback ===== */
+  const scrollProgress = document.getElementById('scroll-progress');
+  const updateScrollProgress = (p) => {
+    if (!scrollProgress || reduceMotion) return;
+    if (!CSS.supports('animation-timeline', 'scroll()') || isScreenshot) {
+      scrollProgress.style.transform = `scaleX(${clamp(p / 5, 0, 1).toFixed(4)})`;
+    }
+  };
   /* ===== Scroll model ===== */
   let maxScroll = 1;
   let targetP = 0;
@@ -136,7 +159,7 @@
     counters.forEach((el) => {
       const target = Number(el.dataset.count);
       if (!Number.isFinite(target)) return;
-      if (reduceMotion) {
+      if (reduceMotion || isScreenshot) {
         el.textContent = format(target);
         return;
       }
@@ -162,10 +185,19 @@
 
     renderWipe(p);
 
-    if (header) header.classList.toggle('is-visible', p > 0.04);
-    if (wa) wa.classList.toggle('is-hidden', p < 0.04 || p > 4.55);
+    if (header) {
+      const headerVisible = p > 0.04;
+      header.classList.toggle('is-visible', headerVisible);
+      header.inert = !headerVisible;
+    }
+    if (wa) {
+      const waHidden = p < 0.04 || p > 4.55;
+      wa.classList.toggle('is-hidden', waHidden);
+      wa.inert = waHidden;
+    }
 
     if (active === 1) runCounters();
+    updateScrollProgress(p);
   };
 
   const step = () => {
@@ -195,8 +227,14 @@
   if (reduceMotion) {
     activate(0);
     scenes.forEach((scene) => { scene.inert = false; });
-    if (header) header.classList.add('is-visible');
-    if (wa) wa.classList.add('is-hidden');
+    if (header) {
+      header.classList.add('is-visible');
+      header.inert = false;
+    }
+    if (wa) {
+      wa.classList.add('is-hidden');
+      wa.inert = true;
+    }
     if (loader) loader.remove();
   } else if (forcedP !== null) {
     currentP = forcedP;
@@ -229,8 +267,8 @@
     const pointerLoop = () => {
       px += (tx - px) * 0.08;
       py += (ty - py) * 0.08;
-      frame.style.setProperty('--pointer-x', `${(px * 6).toFixed(2)}px`);
-      frame.style.setProperty('--pointer-y', `${(py * 6).toFixed(2)}px`);
+      frame.style.setProperty('--px', px.toFixed(4));
+      frame.style.setProperty('--py', py.toFixed(4));
       if (Math.abs(tx - px) > 0.001 || Math.abs(ty - py) > 0.001) {
         pointerFrame = requestAnimationFrame(pointerLoop);
       } else {
@@ -256,9 +294,47 @@
     window.scrollTo({ top: (target / 5) * maxScroll, behavior });
   };
 
+  /* ===== Keyboard scene navigation ===== */
+  if (!reduceMotion) {
+    document.addEventListener('keydown', (event) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (document.querySelector('dialog[open]')) return;
+      if (event.target && event.target.closest('input, select, textarea, button, a')) return;
+
+      const currentScene = clamp(Math.round(targetP), 0, 5);
+      if (event.key === 'ArrowDown' || event.key === 'PageDown') {
+        event.preventDefault();
+        goToScene(currentScene + 1);
+      } else if (event.key === 'ArrowUp' || event.key === 'PageUp') {
+        event.preventDefault();
+        goToScene(currentScene - 1);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        goToScene(0);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        goToScene(5);
+      }
+    });
+  }
+
   /* ===== Dialogs ===== */
-  const openDialog = (dialog) => {
+  const typeSelect = document.getElementById('f-tipo');
+  const messageField = document.getElementById('f-mensaje');
+
+  const openDialog = (dialog, trigger) => {
     if (!dialog || dialog.open) return;
+    if (trigger && dialog.id === 'contact-dialog') {
+      const projectType = trigger.dataset.projectType;
+      const projectRef = trigger.dataset.projectRef;
+      if (projectType && typeSelect) {
+        typeSelect.value = projectType;
+        typeSelect.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      if (projectRef && messageField && !messageField.value.trim()) {
+        messageField.value = `Me interesa una obra similar a ${projectRef}. `;
+      }
+    }
     document.querySelectorAll('dialog[open]').forEach((other) => {
       if (other !== dialog) other.close();
     });
@@ -287,7 +363,7 @@
     const opener = event.target.closest('[data-open]');
     if (opener) {
       event.preventDefault();
-      openDialog(document.getElementById(opener.dataset.open));
+      openDialog(document.getElementById(opener.dataset.open), opener);
       return;
     }
 
@@ -316,13 +392,158 @@
     });
   }
 
-  /* ===== Contact form ===== */
+  /* ===== Deterministic screenshot-ready hook ===== */
+  if (isScreenshot) {
+    const visibleImagesReady = () => {
+      const imgs = Array.from(document.querySelectorAll('.scene.is-active img, .reduce-motion .scene img, .site-header.is-visible img'));
+      return Promise.all(imgs.map((img) => {
+        if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+        return new Promise((resolve) => {
+          img.addEventListener('load', resolve, { once: true });
+          img.addEventListener('error', resolve, { once: true });
+          window.setTimeout(resolve, 4000);
+        });
+      }));
+    };
+    const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready.catch(() => {}) : Promise.resolve();
+    Promise.all([visibleImagesReady(), fontsReady]).then(() => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.body.id = 'screenshot-ready';
+        });
+      });
+    });
+  }
+
+  /* ===== Contact form & ARIA validation sync ===== */
   const form = document.getElementById('contact-form');
   const formStatus = document.getElementById('form-status');
   const WHATSAPP_NUMBER = '50370000000';
   const CONTACT_EMAIL = 'proyectos@cegre.com.sv';
 
   if (form) {
+    const linkError = (el, shown) => {
+      const errorId = el.dataset.error;
+      if (!errorId) return;
+      const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errorId);
+      if (shown) ids.push(errorId);
+      if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+      else el.removeAttribute('aria-describedby');
+    };
+
+    const announcer = document.createElement('div');
+    announcer.setAttribute('aria-live', 'polite');
+    announcer.classList.add('visually-hidden');
+    document.body.append(announcer);
+    let announceTimer;
+    let announcedField;
+
+    const spokenText = (node) => {
+      const copy = node.cloneNode(true);
+      copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+      copy.querySelectorAll('[role="img"][aria-label]').forEach((n) => n.replaceWith(`${n.getAttribute('aria-label')}: `));
+      return copy.textContent.replace(/\s+/g, ' ').trim();
+    };
+
+    const announceError = (el) => {
+      const error = document.getElementById(el.dataset.error);
+      if (!error) return;
+      const label = el.labels?.[0] ? `${spokenText(el.labels[0])}: ` : '';
+      clearTimeout(announceTimer);
+      announcer.textContent = '';
+      announcedField = el;
+      announceTimer = setTimeout(() => { announcer.textContent = label + spokenText(error); }, 500);
+    };
+
+    const supportsUserInvalid = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('selector(:user-invalid)');
+    const dirtyState = new WeakMap();
+    const flagged = new WeakSet();
+    const announced = new WeakSet();
+
+    const syncAria = (el, announce = false) => {
+      if (!el.matches?.('input, select, textarea')) return;
+      const invalid = supportsUserInvalid
+        ? el.matches(':user-invalid')
+        : el.classList.contains('user-invalid-fallback');
+      if (invalid) {
+        if (announce && !announced.has(el)) {
+          announceError(el);
+          announced.add(el);
+        }
+        el.setAttribute('aria-invalid', 'true');
+        linkError(el, true);
+        flagged.add(el);
+      } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+        el.setAttribute('aria-invalid', 'false');
+        linkError(el, false);
+        flagged.delete(el);
+        announced.delete(el);
+        if (announcedField === el) {
+          clearTimeout(announceTimer);
+          announcer.textContent = '';
+        }
+      }
+    };
+
+    form.querySelectorAll('input, select, textarea').forEach((el) => syncAria(el));
+
+    if (!supportsUserInvalid) {
+      const updateFallback = (input, announce = false) => {
+        const isValid = input.validity.valid;
+        input.classList.toggle('user-invalid-fallback', !isValid);
+        input.classList.toggle('user-valid-fallback', isValid);
+        syncAria(input, announce);
+      };
+      form.addEventListener('blur', (e) => {
+        const input = e.target;
+        if (!input.checkValidity) return;
+        const state = dirtyState.get(input) || { hasInteracted: false, hasBlurred: false };
+        state.hasBlurred = true;
+        dirtyState.set(input, state);
+        if (state.hasInteracted) updateFallback(input, true);
+      }, true);
+      form.addEventListener('input', (e) => {
+        const input = e.target;
+        if (!input.checkValidity) return;
+        const state = dirtyState.get(input) || { hasInteracted: false, hasBlurred: false };
+        state.hasInteracted = true;
+        dirtyState.set(input, state);
+        if (state.hasBlurred) updateFallback(input, false);
+      });
+      form.addEventListener('change', (e) => {
+        const input = e.target;
+        if (!input.checkValidity) return;
+        const state = dirtyState.get(input) || { hasInteracted: false, hasBlurred: false };
+        state.hasInteracted = true;
+        dirtyState.set(input, state);
+        if (state.hasBlurred) updateFallback(input, true);
+      }, true);
+      form.addEventListener('invalid', (e) => {
+        const input = e.target;
+        dirtyState.set(input, { hasInteracted: true, hasBlurred: true });
+        updateFallback(input, true);
+      }, true);
+    } else {
+      form.addEventListener('blur', (e) => syncAria(e.target, true), true);
+      form.addEventListener('input', (e) => {
+        if (e.target.hasAttribute('aria-invalid')) syncAria(e.target);
+      });
+      form.addEventListener('change', (e) => syncAria(e.target, true), true);
+      form.addEventListener('invalid', (e) => {
+        syncAria(e.target, true);
+      }, true);
+    }
+
+    form.addEventListener('reset', () => {
+      setTimeout(() => {
+        [...form.elements].forEach((el) => {
+          dirtyState.delete(el);
+          el.classList.remove('user-invalid-fallback', 'user-valid-fallback');
+          syncAria(el);
+        });
+      });
+    }, true);
+
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;

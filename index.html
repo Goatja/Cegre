@@ -38,6 +38,7 @@
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <header class="site-header" id="site-header">
     <a class="brand" href="#contenido" data-goto="0" aria-label="Cegre, volver al inicio">
@@ -65,12 +66,12 @@
                 <button class="btn btn-ghost" type="button" data-open="contact-dialog">Cotizar mi obra</button>
               </div>
             </div>
-            <img class="layer layer--mid" src="assets/layers/s1-mid.svg" alt="" width="1920" height="1080" decoding="async">
-            <img class="layer layer--near" src="assets/layers/s1-near.svg" alt="" width="1920" height="1080" decoding="async">
+            <img class="layer layer--mid" src="assets/layers/s1-mid.svg" alt="" width="1920" height="1080">
+            <img class="layer layer--near" src="assets/layers/s1-near.svg" alt="" width="1920" height="1080">
           </section>
 
           <section class="scene" data-scene="1" aria-labelledby="t-nosotros">
-            <img class="layer layer--far" src="assets/layers/s2-far.svg" alt="" width="1920" height="1080" decoding="async">
+            <img class="layer layer--far" src="assets/layers/s2-far.svg" alt="" width="1920" height="1080">
             <div class="scene-copy copy--left copy--upper scrim scrim--left">
               <h2 id="t-nosotros">Dos décadas levantando confianza</h2>
               <p class="lede">Nacimos en 2006 con una cuadrilla y una regla simple: entregar cada obra como si fuera nuestra. Hoy acompañamos proyectos residenciales, comerciales e industriales de principio a fin.</p>
@@ -81,80 +82,100 @@
                 <div><dt>Personas en equipo</dt><dd><span data-count="60">60</span></dd></div>
               </dl>
             </div>
-            <img class="layer layer--mid" src="assets/layers/s2-mid.svg" alt="" width="1920" height="1080" decoding="async">
-            <img class="layer layer--near" src="assets/layers/s2-near.svg" alt="" width="1920" height="1080" decoding="async">
+            <img class="layer layer--mid" src="assets/layers/s2-mid.svg" alt="" width="1920" height="1080">
+            <img class="layer layer--near" src="assets/layers/s2-near.svg" alt="" width="1920" height="1080">
           </section>
 
           <section class="scene" data-scene="2" aria-labelledby="t-servicios">
-            <img class="layer layer--far" src="assets/layers/s3-far.svg" alt="" width="1920" height="1080" decoding="async">
+            <img class="layer layer--far" src="assets/layers/s3-far.svg" alt="" width="1920" height="1080">
             <div class="scene-copy copy--right copy--center scrim scrim--right">
               <h2 id="t-servicios">Cada obra tiene su oficio</h2>
               <ul class="services">
                 <li>
-                  <h3>Obra residencial</h3>
-                  <p>Casas y edificios de apartamentos, de la cimentación a la entrega.</p>
+                  <button class="service-trigger" type="button" data-open="contact-dialog" data-project-type="Obra residencial">
+                    <span class="service-name">Obra residencial</span>
+                    <span class="service-desc">Casas y edificios de apartamentos, de la cimentación a la entrega.</span>
+                  </button>
                 </li>
                 <li>
-                  <h3>Obra comercial</h3>
-                  <p>Locales, oficinas y plazas pensadas para operar desde el primer día.</p>
+                  <button class="service-trigger" type="button" data-open="contact-dialog" data-project-type="Obra comercial">
+                    <span class="service-name">Obra comercial</span>
+                    <span class="service-desc">Locales, oficinas y plazas pensadas para operar desde el primer día.</span>
+                  </button>
                 </li>
                 <li>
-                  <h3>Obra industrial</h3>
-                  <p>Naves, bodegas y plantas con plazos y tolerancias de precisión.</p>
+                  <button class="service-trigger" type="button" data-open="contact-dialog" data-project-type="Obra industrial">
+                    <span class="service-name">Obra industrial</span>
+                    <span class="service-desc">Naves, bodegas y plantas con plazos y tolerancias de precisión.</span>
+                  </button>
                 </li>
                 <li>
-                  <h3>Remodelación</h3>
-                  <p>Rehabilitamos espacios existentes sin detener tu operación.</p>
+                  <button class="service-trigger" type="button" data-open="contact-dialog" data-project-type="Remodelación">
+                    <span class="service-name">Remodelación</span>
+                    <span class="service-desc">Rehabilitamos espacios existentes sin detener tu operación.</span>
+                  </button>
                 </li>
                 <li>
-                  <h3>Obra gris y acabados</h3>
-                  <p>Estructura, mampostería, instalaciones y acabados finos.</p>
+                  <button class="service-trigger" type="button" data-open="contact-dialog" data-project-type="Obra gris y acabados">
+                    <span class="service-name">Obra gris y acabados</span>
+                    <span class="service-desc">Estructura, mampostería, instalaciones y acabados finos.</span>
+                  </button>
                 </li>
                 <li>
-                  <h3>Gerencia de proyectos</h3>
-                  <p>Coordinamos diseño, presupuesto y ejecución con un solo responsable.</p>
+                  <button class="service-trigger" type="button" data-open="contact-dialog" data-project-type="Gerencia de proyectos">
+                    <span class="service-name">Gerencia de proyectos</span>
+                    <span class="service-desc">Coordinamos diseño, presupuesto y ejecución con un solo responsable.</span>
+                  </button>
                 </li>
               </ul>
             </div>
-            <img class="layer layer--mid" src="assets/layers/s3-mid.svg" alt="" width="1920" height="1080" decoding="async">
-            <img class="layer layer--near" src="assets/layers/s3-near.svg" alt="" width="1920" height="1080" decoding="async">
+            <img class="layer layer--mid" src="assets/layers/s3-mid.svg" alt="" width="1920" height="1080">
+            <img class="layer layer--near" src="assets/layers/s3-near.svg" alt="" width="1920" height="1080">
           </section>
 
           <section class="scene" data-scene="3" aria-labelledby="t-proyectos">
-            <img class="layer layer--far" src="assets/layers/s4-far.svg" alt="" width="1920" height="1080" decoding="async">
+            <img class="layer layer--far" src="assets/layers/s4-far.svg" alt="" width="1920" height="1080">
             <div class="scene-copy copy--left copy--upper scrim scrim--left">
               <h2 id="t-proyectos">Obras que hablan por sí solas</h2>
               <p class="lede">Cuatro entregas recientes, cada una con su propio reto de terreno, plazo y presupuesto.</p>
               <ul class="projects">
                 <li>
-                  <span class="project-name">Torre Alameda</span>
-                  <span class="project-meta">Residencial, Santa Tecla</span>
-                  <span class="project-year">2024</span>
+                  <button class="project-trigger" type="button" data-open="contact-dialog" data-project-type="Obra residencial" data-project-ref="Torre Alameda (Residencial, Santa Tecla)">
+                    <span class="project-name">Torre Alameda</span>
+                    <span class="project-meta">Residencial, Santa Tecla</span>
+                    <span class="project-year">2024</span>
+                  </button>
                 </li>
                 <li>
-                  <span class="project-name">Plaza Cuscatlán</span>
-                  <span class="project-meta">Comercial, San Salvador</span>
-                  <span class="project-year">2023</span>
+                  <button class="project-trigger" type="button" data-open="contact-dialog" data-project-type="Obra comercial" data-project-ref="Plaza Cuscatlán (Comercial, San Salvador)">
+                    <span class="project-name">Plaza Cuscatlán</span>
+                    <span class="project-meta">Comercial, San Salvador</span>
+                    <span class="project-year">2023</span>
+                  </button>
                 </li>
                 <li>
-                  <span class="project-name">Planta Norte</span>
-                  <span class="project-meta">Industrial, Opico</span>
-                  <span class="project-year">2022</span>
+                  <button class="project-trigger" type="button" data-open="contact-dialog" data-project-type="Obra industrial" data-project-ref="Planta Norte (Industrial, Opico)">
+                    <span class="project-name">Planta Norte</span>
+                    <span class="project-meta">Industrial, Opico</span>
+                    <span class="project-year">2022</span>
+                  </button>
                 </li>
                 <li>
-                  <span class="project-name">Casa Mirador</span>
-                  <span class="project-meta">Residencial, Ilopango</span>
-                  <span class="project-year">2024</span>
+                  <button class="project-trigger" type="button" data-open="contact-dialog" data-project-type="Obra residencial" data-project-ref="Casa Mirador (Residencial, Ilopango)">
+                    <span class="project-name">Casa Mirador</span>
+                    <span class="project-meta">Residencial, Ilopango</span>
+                    <span class="project-year">2024</span>
+                  </button>
                 </li>
               </ul>
               <button class="btn btn-ghost" type="button" data-open="portfolio-dialog">Ver portafolio</button>
             </div>
-            <img class="layer layer--mid" src="assets/layers/s4-mid.svg" alt="" width="1920" height="1080" decoding="async">
-            <img class="layer layer--near" src="assets/layers/s4-near.svg" alt="" width="1920" height="1080" decoding="async">
+            <img class="layer layer--mid" src="assets/layers/s4-mid.svg" alt="" width="1920" height="1080">
+            <img class="layer layer--near" src="assets/layers/s4-near.svg" alt="" width="1920" height="1080">
           </section>
 
           <section class="scene" data-scene="4" aria-labelledby="t-proceso">
-            <img class="layer layer--far" src="assets/layers/s5-far.svg" alt="" width="1920" height="1080" decoding="async">
+            <img class="layer layer--far" src="assets/layers/s5-far.svg" alt="" width="1920" height="1080">
             <div class="scene-copy copy--left copy--lower scrim scrim--left">
               <h2 id="t-proceso">Del plano a la entrega</h2>
               <ol class="steps">
@@ -180,12 +201,12 @@
                 <figcaption>Elena Rivas, propietaria de Torre Alameda</figcaption>
               </figure>
             </div>
-            <img class="layer layer--mid" src="assets/layers/s5-mid.svg" alt="" width="1920" height="1080" decoding="async">
-            <img class="layer layer--near" src="assets/layers/s5-near.svg" alt="" width="1920" height="1080" decoding="async">
+            <img class="layer layer--mid" src="assets/layers/s5-mid.svg" alt="" width="1920" height="1080">
+            <img class="layer layer--near" src="assets/layers/s5-near.svg" alt="" width="1920" height="1080">
           </section>
 
           <section class="scene" data-scene="5" aria-labelledby="t-contacto">
-            <img class="layer layer--far" src="assets/layers/s6-far.svg" alt="" width="1920" height="1080" decoding="async">
+            <img class="layer layer--far" src="assets/layers/s6-far.svg" alt="" width="1920" height="1080">
             <div class="scene-copy copy--left copy--upper scrim scrim--left">
               <h2 id="t-contacto">Hablemos de tu obra</h2>
               <p class="lede">Cuéntanos qué tienes en mente. Respondemos en menos de un día hábil.</p>
@@ -200,11 +221,11 @@
                 <li><span>Horario</span><p>Lunes a viernes, 8:00 a 17:00</p></li>
               </ul>
             </div>
-            <img class="layer layer--mid" src="assets/layers/s6-mid.svg" alt="" width="1920" height="1080" decoding="async">
-            <img class="layer layer--near" src="assets/layers/s6-near.svg" alt="" width="1920" height="1080" decoding="async">
+            <img class="layer layer--mid" src="assets/layers/s6-mid.svg" alt="" width="1920" height="1080">
+            <img class="layer layer--near" src="assets/layers/s6-near.svg" alt="" width="1920" height="1080">
             <footer class="scene-footer">
               <div class="footer-brand">
-                <img src="assets/cegre-logo.png" alt="Cegre" width="1333" height="410" loading="lazy">
+                <img src="assets/cegre-logo.png" alt="Cegre" width="1333" height="410">
               </div>
               <nav class="footer-nav" aria-label="Pie de página">
                 <button type="button" data-goto="0">Inicio</button>
@@ -256,21 +277,25 @@
       <form id="contact-form">
         <div class="field">
           <label for="f-nombre">Nombre</label>
-          <input id="f-nombre" name="nombre" type="text" autocomplete="name" autofocus required>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" autofocus required data-error="err-nombre">
+          <div id="err-nombre" class="error-msg"><span role="img" aria-label="Error">!</span> Ingresa tu nombre para saber a quién dirigirnos.</div>
         </div>
         <div class="field-row">
           <div class="field">
             <label for="f-tel">Teléfono</label>
-            <input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required>
+            <input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required data-error="err-tel">
+            <div id="err-tel" class="error-msg"><span role="img" aria-label="Error">!</span> Ingresa un número de teléfono válido.</div>
           </div>
           <div class="field">
             <label for="f-correo">Correo</label>
-            <input id="f-correo" name="correo" type="email" autocomplete="email" inputmode="email" required>
+            <span id="correo-hint" class="field-hint">Formato: nombre@ejemplo.com</span>
+            <input id="f-correo" name="correo" type="email" autocomplete="email" inputmode="email" aria-describedby="correo-hint" required data-error="err-correo">
+            <div id="err-correo" class="error-msg"><span role="img" aria-label="Error">!</span> Ingresa un correo en el formato nombre@ejemplo.com.</div>
           </div>
         </div>
         <div class="field">
           <label for="f-tipo">Tipo de proyecto</label>
-          <select id="f-tipo" name="tipo" required>
+          <select id="f-tipo" name="tipo" required data-error="err-tipo">
             <option value="" selected disabled>Selecciona una opción</option>
             <option>Obra residencial</option>
             <option>Obra comercial</option>
@@ -280,6 +305,7 @@
             <option>Gerencia de proyectos</option>
             <option>Otro</option>
           </select>
+          <div id="err-tipo" class="error-msg"><span role="img" aria-label="Error">!</span> Selecciona el tipo de proyecto que necesitas.</div>
         </div>
         <div class="field">
           <label for="f-mensaje">Mensaje</label>
@@ -303,28 +329,36 @@
       <p class="modal-lede" id="portfolio-lede">Una muestra de proyectos recientes. El portafolio completo se comparte durante la primera reunión.</p>
       <ul class="gallery">
         <li>
-          <figure>
-            <img src="assets/projects/p1.svg" alt="Torre residencial de apartamentos con ventanas iluminadas al atardecer" width="800" height="600" loading="lazy">
-            <figcaption><strong>Torre Alameda</strong><span>Residencial, Santa Tecla, 2024</span></figcaption>
-          </figure>
+          <button class="gallery-trigger" type="button" data-open="contact-dialog" data-project-type="Obra residencial" data-project-ref="Torre Alameda (Residencial, Santa Tecla)">
+            <span class="gallery-card">
+              <img src="assets/projects/p1.svg" alt="Torre residencial de apartamentos con ventanas iluminadas al atardecer" width="800" height="600" loading="lazy">
+              <span class="gallery-caption"><strong>Torre Alameda</strong><span>Residencial, Santa Tecla, 2024</span></span>
+            </span>
+          </button>
         </li>
         <li>
-          <figure>
-            <img src="assets/projects/p2.svg" alt="Plaza comercial con locales iluminados y cubierta naranja" width="800" height="600" loading="lazy">
-            <figcaption><strong>Plaza Cuscatlán</strong><span>Comercial, San Salvador, 2023</span></figcaption>
-          </figure>
+          <button class="gallery-trigger" type="button" data-open="contact-dialog" data-project-type="Obra comercial" data-project-ref="Plaza Cuscatlán (Comercial, San Salvador)">
+            <span class="gallery-card">
+              <img src="assets/projects/p2.svg" alt="Plaza comercial con locales iluminados y cubierta naranja" width="800" height="600" loading="lazy">
+              <span class="gallery-caption"><strong>Plaza Cuscatlán</strong><span>Comercial, San Salvador, 2023</span></span>
+            </span>
+          </button>
         </li>
         <li>
-          <figure>
-            <img src="assets/projects/p3.svg" alt="Nave industrial con cubierta en diente de sierra" width="800" height="600" loading="lazy">
-            <figcaption><strong>Planta Norte</strong><span>Industrial, Opico, 2022</span></figcaption>
-          </figure>
+          <button class="gallery-trigger" type="button" data-open="contact-dialog" data-project-type="Obra industrial" data-project-ref="Planta Norte (Industrial, Opico)">
+            <span class="gallery-card">
+              <img src="assets/projects/p3.svg" alt="Nave industrial con cubierta en diente de sierra" width="800" height="600" loading="lazy">
+              <span class="gallery-caption"><strong>Planta Norte</strong><span>Industrial, Opico, 2022</span></span>
+            </span>
+          </button>
         </li>
         <li>
-          <figure>
-            <img src="assets/projects/p4.svg" alt="Casa residencial de una planta con terraza y árboles" width="800" height="600" loading="lazy">
-            <figcaption><strong>Casa Mirador</strong><span>Residencial, Ilopango, 2024</span></figcaption>
-          </figure>
+          <button class="gallery-trigger" type="button" data-open="contact-dialog" data-project-type="Obra residencial" data-project-ref="Casa Mirador (Residencial, Ilopango)">
+            <span class="gallery-card">
+              <img src="assets/projects/p4.svg" alt="Casa residencial de una planta con terraza y árboles" width="800" height="600" loading="lazy">
+              <span class="gallery-caption"><strong>Casa Mirador</strong><span>Residencial, Ilopango, 2024</span></span>
+            </span>
+          </button>
         </li>
       </ul>
       <button class="btn btn-solid" type="button" data-open="contact-dialog">Quiero una cotización</button>
